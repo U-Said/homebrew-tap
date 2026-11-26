@@ -43,14 +43,14 @@ jobs:
           HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAP_NAME: ${{ steps.set-up-homebrew.outputs.tap-name }}
         run: |
-          brew audit --cask --strict --online "$TAP_NAME/dupanel"
-          brew livecheck --cask "$TAP_NAME/dupanel"
+          brew audit --cask --strict --online "$TAP_NAME/dupanel" "$TAP_NAME/fastrevers"
+          brew livecheck --cask "$TAP_NAME/dupanel" "$TAP_NAME/fastrevers"
 
       - name: Install and zap
         env:
           TAP_NAME: ${{ steps.set-up-homebrew.outputs.tap-name }}
         run: |
-          for cask in dupanel; do
+          for cask in dupanel fastrevers; do
             brew install --cask "$TAP_NAME/$cask"
             brew uninstall --cask --zap "$TAP_NAME/$cask"
           done
