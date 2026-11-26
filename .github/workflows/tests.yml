@@ -1,0 +1,56 @@
+# Checks the casks on every push and pull request: brew style and audit,
+# livecheck, then a real install and zap uninstall on a macOS runner.
+# Based on the "brew tap-new" template of Homebrew 7.0.16 (macOS job only,
+# because this tap has casks and no formulae).
+name: brew test-bot
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash -xeuo pipefail {0}
+
+jobs:
+  test-bot:
+    runs-on: macos-26
+    permissions:
+      actions: read
+      checks: read
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@ceec4e8419bb3c97ce96e9dda7738499ed5f869d # 2026.11.14.1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - run: brew test-bot --only-cleanup-before
+
+      - run: brew test-bot --only-setup
+
+      - run: brew test-bot --only-tap-syntax
+
+      - name: Audit casks online
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAP_NAME: ${{ steps.set-up-homebrew.outputs.tap-name }}
+        run: |
+          brew audit --cask --strict --online "$TAP_NAME/dupanel"
+          brew livecheck --cask "$TAP_NAME/dupanel"
+
+      - name: Install and zap
+        env:
+          TAP_NAME: ${{ steps.set-up-homebrew.outputs.tap-name }}
+        run: |
+          for cask in dupanel; do
+            brew install --cask "$TAP_NAME/$cask"
+            brew uninstall --cask --zap "$TAP_NAME/$cask"
+          done

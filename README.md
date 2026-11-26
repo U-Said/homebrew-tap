@@ -1,0 +1,127 @@
+# U-Said Homebrew Tap
+
+Homebrew casks for macOS apps by [U-Said](https://github.com/U-Said).
+
+| Cask | App | Version | Requires |
+|---|---|---|---|
+| `dupanel` | [DuPanel](https://dupanel.dev/), a dual-pane file manager with F3-F8 keyboard shortcuts | 1.13 | macOS 12 Monterey or later |
+
+DuPanel is universal (Apple Silicon and Intel). It comes straight from the
+GitHub release; the cask pins the SHA-256 of the release archive.
+
+## Install
+
+```sh
+brew install --cask u-said/tap/dupanel
+```
+
+Since Homebrew 6.0, third-party taps must be trusted. Installing by the full
+name (`u-said/tap/<cask>`) trusts only that cask, so nothing else is needed.
+
+To use short names, tap first and trust the cask (or the whole tap):
+
+```sh
+brew tap u-said/tap
+brew trust --cask u-said/tap/dupanel     # or: brew trust u-said/tap
+brew install --cask dupanel
+```
+
+In a `Brewfile`:
+
+```ruby
+tap "u-said/tap"
+cask "u-said/tap/dupanel", trusted: true
+```
+
+## First launch: the app is not notarized
+
+DuPanel has an ad-hoc code signature only. It is not signed with an Apple
+Developer ID and not notarized by Apple. Homebrew marks every cask download as
+quarantined, so Gatekeeper checks the app when it is first opened and refuses
+to open it.
+
+To allow the app (macOS 15 Sequoia and later, including macOS 26 and 27):
+
+1. Open the app. macOS says it could not verify the app. Click **Done**, not
+   **Move to Trash**.
+2. Open **System Settings → Privacy & Security** and scroll down to
+   **Security**. Next to the message about the app, click **Open** (on some
+   versions the button is called **Open Anyway**). The button is shown for
+   about an hour after the blocked launch.
+3. Click **Open Anyway** and enter your login password.
+
+macOS remembers the decision for this copy of the app. On macOS 14 Sonoma and
+earlier you can instead Control-click the app in Finder and choose **Open**.
+Apple removed that shortcut in macOS 15.
+
+Alternative, if you trust this download: remove the quarantine flag.
+
+```sh
+xattr -dr com.apple.quarantine /Applications/DuPanel.app
+```
+
+Use the path from your `--appdir` if you install apps elsewhere. If `xattr`
+reports `Operation not permitted`, give your terminal **App Management**
+permission in **System Settings → Privacy & Security**, or use the steps above.
+
+### After every upgrade
+
+Each new build has a new ad-hoc signature. Homebrew carries your approval over
+to the new version only when the signing identity is unchanged, and an ad-hoc
+identity changes with every build. So after `brew upgrade` macOS blocks the app
+again, and you repeat the steps above. Homebrew warns about this during the
+upgrade ("... so macOS may prompt at next launch").
+
+### Why there is no `--no-quarantine`
+
+Homebrew 5.0.0 deprecated `--no-quarantine`, 5.1.0 disabled it and 6.0.0
+removed it. Homebrew does not want to offer an easy way around macOS security
+features. The official `homebrew/cask` repository requires signed and notarized
+apps and disabled casks that fail Gatekeeper on 1 September 2026, which is why
+the app lives in this tap. Homebrew's signing audit runs only for official
+taps, so installing from this tap works, but macOS still asks you on first
+launch.
+
+## DuPanel permissions
+
+DuPanel is not sandboxed. macOS may ask once before DuPanel can open Desktop,
+Documents, Downloads, removable drives and network volumes. For protected
+folders, add DuPanel under **System Settings → Privacy & Security → Full Disk
+Access**. On macOS 15 and later, FTP, SFTP or SMB servers on your local network
+may need **Local Network** access.
+
+## Update and uninstall
+
+```sh
+brew upgrade --cask dupanel
+brew uninstall --cask dupanel                 # keeps your settings
+brew uninstall --cask --zap dupanel           # also removes settings
+```
+
+`--zap` removes `~/Library/Application Support/tj.dupanel` (DuPanel.json:
+bookmarks, saved server profiles without passwords, SSH known hosts, hotkeys,
+window layout), `~/Library/Caches/tj.dupanel`,
+`~/Library/Preferences/tj.dupanel.plist` and
+`~/Library/Saved Application State/tj.dupanel.savedState`.
+
+## Older macOS and Intel Macs
+
+Since September 2026 Homebrew treats Intel Macs and Apple Silicon Macs on
+macOS 11 to 14 as Tier 3 (not supported, may still work). It plans to stop
+running on Intel Macs in or after September 2027. DuPanel itself is universal
+and runs on Intel Macs.
+
+## Support
+
+- DuPanel: [issues](https://github.com/U-Said/DuPanel-releases/issues),
+  [website](https://dupanel.dev/). DuPanel is free (closed-source freeware).
+- Problems with the cask itself: open an issue in this repository.
+
+## References
+
+- Homebrew 5.0.0 (deprecations, Gatekeeper plan): <https://brew.sh/2025/11/12/homebrew-5.0.0/>
+- Homebrew 6.0.0 (tap trust): <https://brew.sh/2026/06/11/homebrew-6.0.0/>
+- Tap trust: <https://docs.brew.sh/Tap-Trust>
+- Cask trust model and Gatekeeper: <https://docs.brew.sh/Homebrew-Security-and-Supply-Chain>
+- Apple, opening an app from an unknown developer: <https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac>
+- Apple, Gatekeeper change in macOS Sequoia: <https://developer.apple.com/news/?id=saqachfa>
