@@ -5,7 +5,7 @@ Homebrew casks for macOS apps by [U-Said](https://github.com/U-Said).
 | Cask | App | Version | Requires |
 |---|---|---|---|
 | `dupanel` | [DuPanel](https://dupanel.dev/), a dual-pane file manager with F3-F8 keyboard shortcuts | 1.13 | macOS 12 Monterey or later |
-| `fastrevers` | [FastRevers](https://github.com/U-Said/FastRevers), an RU/EN keyboard layout switcher that fixes words typed in the wrong layout | 2.2.1 | macOS 11 Big Sur or later, Accessibility permission |
+| `fastrevers` | [FastRevers](https://fastrevers.com/), an RU/EN keyboard layout switcher that fixes words typed in the wrong layout | 2.2.1 | macOS 11 Big Sur or later, Accessibility permission |
 
 Both apps are universal (Apple Silicon and Intel). They come straight from the
 GitHub releases; each cask pins the SHA-256 of the release archive.

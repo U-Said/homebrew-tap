@@ -5,7 +5,7 @@ cask "fastrevers" do
   url "https://github.com/U-Said/FastRevers/releases/download/v#{version}/FastRevers-macOS.zip"
   name "FastRevers"
   desc "Keyboard layout switcher that fixes words typed in the wrong RU/EN layout"
-  homepage "https://u-said.github.io/FastRevers/"
+  homepage "https://fastrevers.com/"
 
   livecheck do
     url :url
