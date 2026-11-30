@@ -1,6 +1,6 @@
 cask "dupanel" do
-  version "1.13"
-  sha256 "70791b90816f0b6771075bdadf296ff9bca6d5cf47ec9a18c13dab28b621cf90"
+  version "4.15"
+  sha256 "ee17cf928cf4626578ec59af8e1c86cbda27f2b028ac7c903edaddac83de2ecc"
 
   url "https://github.com/U-Said/DuPanel-releases/releases/download/v#{version}/DuPanel-macOS.zip"
   name "DuPanel"
@@ -37,7 +37,7 @@ cask "dupanel" do
     end
   end
 
-  depends_on macos: :monterey
+  depends_on macos: :ventura
 
   app "DuPanel.app"
 
