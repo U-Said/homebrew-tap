@@ -6,8 +6,9 @@ Homebrew casks for macOS apps by [U-Said](https://github.com/U-Said).
 |---|---|---|---|
 | `dupanel` | [DuPanel](https://dupanel.dev/), a dual-pane file manager with F3-F8 keyboard shortcuts | 1.13 | macOS 12 Monterey or later |
 | `fastrevers` | [FastRevers](https://fastrevers.com/), an RU/EN keyboard layout switcher that fixes words typed in the wrong layout | 2.2.1 | macOS 11 Big Sur or later, Accessibility permission |
+| `noteforce` | [NoteForce](https://noteforce.app/), colour notes and checklists with sync | 1.7.0 | macOS 13 Ventura or later |
 
-Both apps are universal (Apple Silicon and Intel). They come straight from the
+The apps are universal (Apple Silicon and Intel). They come straight from the
 GitHub releases; each cask pins the SHA-256 of the release archive.
 
 ## Install
@@ -15,6 +16,7 @@ GitHub releases; each cask pins the SHA-256 of the release archive.
 ```sh
 brew install --cask u-said/tap/dupanel
 brew install --cask u-said/tap/fastrevers
+brew install --cask u-said/tap/noteforce
 ```
 
 Since Homebrew 6.0, third-party taps must be trusted. Installing by the full
@@ -34,11 +36,12 @@ In a `Brewfile`:
 tap "u-said/tap"
 cask "u-said/tap/dupanel", trusted: true
 cask "u-said/tap/fastrevers", trusted: true
+cask "u-said/tap/noteforce", trusted: true
 ```
 
 ## First launch: the apps are not notarized
 
-DuPanel and FastRevers have an ad-hoc code signature only. They are not
+DuPanel, FastRevers and NoteForce have an ad-hoc code signature only. They are not
 signed with an Apple Developer ID and not notarized by Apple. Homebrew marks
 every cask download as quarantined, so Gatekeeper checks the app when it is
 first opened and refuses to open it.
@@ -62,6 +65,7 @@ Alternative, if you trust this download: remove the quarantine flag.
 ```sh
 xattr -dr com.apple.quarantine /Applications/DuPanel.app
 xattr -dr com.apple.quarantine /Applications/FastRevers.app
+xattr -dr com.apple.quarantine /Applications/NoteForce.app
 ```
 
 Use the path from your `--appdir` if you install apps elsewhere. If `xattr`
@@ -114,7 +118,7 @@ may need **Local Network** access.
 ## Update and uninstall
 
 ```sh
-brew upgrade --cask dupanel fastrevers
+brew upgrade --cask dupanel fastrevers noteforce
 brew uninstall --cask dupanel                 # keeps your settings
 brew uninstall --cask --zap dupanel           # also removes settings
 ```
@@ -129,6 +133,11 @@ brew uninstall --cask --zap dupanel           # also removes settings
 - FastRevers: the login agent `io.github.u-said.ls`,
   `~/Library/Application Support/FastRevers` (exceptions.txt) and
   `~/Library/Preferences/io.github.u-said.ls.plist`.
+- NoteForce: `~/Library/Application Support/com.noteforce.app` (local notes
+  and settings), `~/Library/Caches/com.noteforce.app`,
+  `~/Library/Preferences/com.noteforce.app.plist`,
+  `~/Library/Saved Application State/com.noteforce.app.savedState`. Notes
+  synced to your account stay on the server.
 
 ## Older macOS and Intel Macs
 
@@ -143,6 +152,8 @@ universal and run on Intel Macs.
   [website](https://dupanel.dev/). DuPanel is free (closed-source freeware).
 - FastRevers: [issues](https://github.com/U-Said/FastRevers/issues).
   FastRevers is open source under the MIT License.
+- NoteForce: [issues](https://github.com/U-Said/NoteForce-releases/issues),
+  [website](https://noteforce.app/).
 - Problems with the casks themselves: open an issue in this repository.
 
 ## References
