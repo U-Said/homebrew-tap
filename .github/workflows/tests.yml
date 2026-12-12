@@ -42,15 +42,19 @@ jobs:
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAP_NAME: ${{ steps.set-up-homebrew.outputs.tap-name }}
+        # A cask moves to a new version only after that release passes a
+        # VirusTotal check, so it may trail the newest GitHub release on
+        # purpose. livecheck is shown for information; its version
+        # comparison is not an audit failure.
         run: |
-          brew audit --cask --strict --online "$TAP_NAME/dupanel" "$TAP_NAME/fastrevers"
-          brew livecheck --cask "$TAP_NAME/dupanel" "$TAP_NAME/fastrevers"
+          brew audit --cask --strict --online --except=livecheck_version "$TAP_NAME/dupanel" "$TAP_NAME/fastrevers" "$TAP_NAME/noteforce"
+          brew livecheck --cask "$TAP_NAME/dupanel" "$TAP_NAME/fastrevers" "$TAP_NAME/noteforce"
 
       - name: Install and zap
         env:
           TAP_NAME: ${{ steps.set-up-homebrew.outputs.tap-name }}
         run: |
-          for cask in dupanel fastrevers; do
+          for cask in dupanel fastrevers noteforce; do
             brew install --cask "$TAP_NAME/$cask"
             brew uninstall --cask --zap "$TAP_NAME/$cask"
           done
