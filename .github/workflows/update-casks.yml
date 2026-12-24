@@ -1,0 +1,39 @@
+# Moves casks to the latest release of their app without manual steps.
+# "Latest" is set only after a clean VirusTotal check, so nothing unchecked
+# gets here. DuPanel is not included: its own release workflow updates it.
+name: Update casks
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency: update-casks
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Update casks and README.md
+        run: |
+          updated="$(python3 .github/scripts/update_casks.py)"
+          if [ -z "$updated" ]; then
+            echo 'All casks are up to date.'
+            exit 0
+          fi
+          python3 .github/scripts/readme_versions.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -am "$(echo "$updated" | paste -sd ',' | sed 's/,/, /g')"
+          git pull --rebase
+          git push
+          # A push made with GITHUB_TOKEN does not start other workflows.
+          gh workflow run tests.yml --ref main
