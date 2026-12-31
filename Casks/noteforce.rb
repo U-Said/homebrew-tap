@@ -1,6 +1,6 @@
 cask "noteforce" do
-  version "1.8.2"
-  sha256 "86059b3db0743bad2ebccc67b5440e7ecde0b8991275ac0cfceeab6b0a75d70c"
+  version "1.8.3"
+  sha256 "8155e6b0de70f3a9a257a7bfeb0698ae691df4163d3e5b25cb48a0cd5a248e1b"
 
   url "https://github.com/U-Said/NoteForce-releases/releases/download/v#{version}/NoteForce-macOS.zip"
   name "NoteForce"
