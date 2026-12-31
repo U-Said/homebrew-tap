@@ -4,7 +4,7 @@ Homebrew casks for macOS apps by [U-Said](https://github.com/U-Said).
 
 | Cask | App | Requires |
 |---|---|---|
-| `dupanel` | [DuPanel](https://dupanel.dev/)<br><sub>Version 4.25.1</sub><!--v:dupanel--><br>A dual-pane file manager with F3-F8 keyboard shortcuts | macOS 13 Ventura or later |
+| `dupanel` | [DuPanel](https://dupanel.dev/)<br><sub>Version 4.26.1</sub><!--v:dupanel--><br>A dual-pane file manager with F3-F8 keyboard shortcuts | macOS 13 Ventura or later |
 | `fastrevers` | [FastRevers](https://fastrevers.com/)<br><sub>Version 2.2.1</sub><!--v:fastrevers--><br>An RU/EN keyboard layout switcher that fixes words typed in the wrong layout | macOS 11 Big Sur or later, Accessibility permission |
 | `noteforce` | [NoteForce](https://noteforce.app/)<br><sub>Version 1.8.2</sub><!--v:noteforce--><br>Colour notes and checklists with sync | macOS 13 Ventura or later |
 
