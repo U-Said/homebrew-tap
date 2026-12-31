@@ -1,6 +1,6 @@
 cask "dupanel" do
-  version "4.25.1"
-  sha256 "bf4a530d0f048bc653ff42dc46902ee96aff37ec6ebafc1d112065833145d5d2"
+  version "4.26.1"
+  sha256 "c2cc312cd6b64806fac249811a8bfd4dd457bfc0d02b8b60053dbd39d00626d4"
 
   url "https://github.com/U-Said/DuPanel-releases/releases/download/v#{version}/DuPanel-macOS.zip"
   name "DuPanel"
